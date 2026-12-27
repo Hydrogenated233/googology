@@ -1,0 +1,6 @@
+name = "bounded_copying"
+defaultTargets = ["BoundedCopying"]
+
+[[lean_lib]]
+name = "BoundedCopying"
+leanOptions = { warningAsError = true, autoImplicit = false }
