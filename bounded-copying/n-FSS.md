@@ -2,7 +2,7 @@
 
 [成果概览](README.md) · [有界复制定理](Proof.md) · [Lean 边界示例](BoundedCopying/Examples.lean)
 
-固定正整数 $d$，用它表示 n-FSS 的阶数。$d=1$ 对应 PrSS，$d=2$ 对应 DFSS。下标 $k$ 从 0 开始。本文用方括号列出有限词，空词写作 `[]`。在讨论二元词时省略方括号和逗号。
+固定正整数 $d$，用它表示 n-FSS 的阶数。当 $d=1$ 时得到 PrSS，当 $d=2$ 时得到 DFSS。下标 $k$ 从 0 开始。本文用方括号列出有限词，空词写作 `[]`。在讨论二元词时省略方括号和逗号。
 
 ## 主显示
 
@@ -33,7 +33,7 @@
 
 [Father.lean](BoundedCopying/Father.lean) 中 `step` 定义非负 `value-1` 规则，[FatherWellFounded.lean](BoundedCopying/FatherWellFounded.lean) 中 `MainDisplay.raw` 定义主显示规则。[FatherDisplays.lean](BoundedCopying/FatherDisplays.lean) 证明了三个对应事实。
 
-- `start_byPositions` 证明递归选根和列出所有匹配位置再取下标 $\max(0,\#\mathrm{matches}-d)$ 的做法等价。匹配表为空才启用回退。
+- `start_byPositions` 证明递归选根和列出所有匹配位置再取下标 $\max(0,m-d)$ 的做法等价。这里 $m$ 是匹配位置总数。匹配表为空才启用回退。
 - `fallback_rightmost` 证明回退位置右侧再没有合适的较小字母。该位置确实合适，由 [`last_below`](BoundedCopying/FatherWellFounded.lean) 保证。
 - `MainDisplay.raw_shift` 证明给非负词的每个字母加一后，主显示与非负 `value-1` 在同一下标产生的子式也逐项相差一。无子式时两边一致。
 
@@ -56,7 +56,7 @@
 **若允许阶数无界，就可能出现无限路径。** 在非负 `value-1` 显示中，令
 
 $$
-w_n=0\,1\,0^n\,1,\qquad b_n=0\,1\,0^n.
+w_n=0\thinspace 1\thinspace 0^n\thinspace 1,\qquad b_n=0\thinspace 1\thinspace 0^n.
 $$
 
 每一步在当前词 $s$ 上取 $d=|s|+1$，所以只要前驱存在，就会选第一次出现的位置。在 $w_n$ 上取下标 2，复制整块 $b_n$，得到
